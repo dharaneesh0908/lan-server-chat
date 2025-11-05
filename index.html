@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LAN Chat Server - Project Demo</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      background-color: #f4f6fb;
+      color: #222;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: linear-gradient(90deg, #0072ff, #00c6ff);
+      color: white;
+      text-align: center;
+      padding: 25px 0;
+      font-size: 28px;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+    .chat-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 40px;
+      margin: 40px auto;
+      max-width: 1100px;
+      padding: 0 20px;
+    }
+    .console {
+      background-color: white;
+      border-radius: 12px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+      padding: 20px;
+      width: 320px;
+    }
+    .console h3 {
+      margin-top: 0;
+      color: #0072ff;
+      font-size: 20px;
+      border-bottom: 2px solid #00c6ff;
+      padding-bottom: 8px;
+    }
+    .message-box {
+      background-color: #eef3fc;
+      height: 280px;
+      overflow-y: auto;
+      border-radius: 8px;
+      padding: 10px;
+      font-family: "Consolas", monospace;
+      font-size: 14px;
+      white-space: pre-wrap;
+      border: 1px solid #cfd9e7;
+    }
+    .server-box {
+      background-color: #fff8e1;
+    }
+    .input-area {
+      display: flex;
+      margin-top: 10px;
+    }
+    input[type="text"] {
+      flex: 1;
+      padding: 8px;
+      border-radius: 8px;
+      border: 1px solid #bbb;
+      font-size: 14px;
+      outline: none;
+    }
+    button {
+      background-color: #0072ff;
+      color: white;
+      border: none;
+      padding: 8px 14px;
+      margin-left: 8px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #005fd4;
+    }
+    .client-container {
+      display: flex;
+      flex-direction: row;
+      gap: 30px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    footer {
+      background-color: #0072ff;
+      color: white;
+      text-align: center;
+      padding: 12px 0;
+      margin-top: 40px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <header>💬 LAN Chat Server with Broadcast Capability</header>
+
+  <div class="chat-container">
+    <!-- Server Console -->
+    <div class="console server-box">
+      <h3>Server Console</h3>
+      <div class="message-box" id="serverBox">
+        Chat Server started on port 5000<br>
+        Broadcasting presence on LAN...<br>
+        Awaiting client connections...<br>
+      </div>
+    </div>
+
+    <!-- Clients Side-by-Side -->
+    <div class="client-container">
+      <!-- Alice -->
+      <div class="console">
+        <h3>Alice (Client 1)</h3>
+        <div class="message-box" id="aliceBox">
+          Searching for chat server...<br>
+        </div>
+        <div class="input-area">
+          <input type="text" id="aliceInput" placeholder="Type message..." />
+          <button onclick="sendMessage('Alice')">Send</button>
+        </div>
+      </div>
+
+      <!-- Bob -->
+      <div class="console">
+        <h3>Bob (Client 2)</h3>
+        <div class="message-box" id="bobBox">
+          Searching for chat server...<br>
+        </div>
+        <div class="input-area">
+          <input type="text" id="bobInput" placeholder="Type message..." />
+          <button onclick="sendMessage('Bob')">Send</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    © 2025 | Developed by Dharaneeswar P | Mini Project 
+  </footer>
+
+  <script>
+    const serverBox = document.getElementById("serverBox");
+    const aliceBox = document.getElementById("aliceBox");
+    const bobBox = document.getElementById("bobBox");
+
+    // Simulate server discovery
+    setTimeout(() => {
+      aliceBox.innerHTML += "Server found at 192.168.1.5:5000<br>Connected to Chat Server!<br>";
+      bobBox.innerHTML += "Server found at 192.168.1.5:5000<br>Connected to Chat Server!<br>";
+      serverBox.innerHTML += "Alice joined the chat.<br>Bob joined the chat.<br>";
+    }, 1500);
+
+    // Simulated send message
+    function sendMessage(user) {
+      const input = document.getElementById(user.toLowerCase() + "Input");
+      const msg = input.value.trim();
+      if (!msg) return;
+      input.value = "";
+
+      const time = new Date().toLocaleTimeString().split(" ")[0];
+
+      if (user === "Alice") {
+        aliceBox.innerHTML += `<b>[${time}] You:</b> ${msg}<br>`;
+        bobBox.innerHTML += `<b>[${time}] Alice:</b> ${msg}<br>`;
+        serverBox.innerHTML += `Alice: ${msg}<br>`;
+      } else {
+        bobBox.innerHTML += `<b>[${time}] You:</b> ${msg}<br>`;
+        aliceBox.innerHTML += `<b>[${time}] Bob:</b> ${msg}<br>`;
+        serverBox.innerHTML += `Bob: ${msg}<br>`;
+      }
+
+      // Auto-scroll
+      [serverBox, aliceBox, bobBox].forEach(box => {
+        box.scrollTop = box.scrollHeight;
+      });
+    }
+  </script>
+</body>
+</html>
